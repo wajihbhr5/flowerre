@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Flower Generator</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 20px;
+        text-align: center;
+        font-family: "Poppins", Arial, sans-serif;
+        color: white;
+        background: linear-gradient(135deg, #ff9a9e, #fad0c4, #ffd1ff);
+        background-size: 400% 400%;
+        animation: gradientMove 12s ease infinite;
+    }
+
+    @keyframes gradientMove {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    #generateBtn {
+        padding: 14px 28px;
+        font-size: 20px;
+        background: #ffffff;
+        color: #333;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        margin-bottom: 20px;
+        font-weight: bold;
+    }
+
+    #message {
+        color: #ffe6e6;
+        font-size: 26px;
+        font-weight: bold;
+        margin: 15px;
+    }
+
+    /* CONTAINER that puts photo and canvas side-by-side */
+    #contentRow {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 30px; /* space between photo and canvas */
+        margin-top: 20px;
+    }
+
+    #myPhoto {
+        width: 250px;
+        border-radius: 15px;
+        display: none;
+        border: 3px solid white;
+        box-shadow: 0 0 12px rgba(255,255,255,0.8);
+    }
+
+    canvas {
+        border-radius: 10px;
+        background: rgba(255,255,255,0.8);
+    }
+</style>
+
+</head>
+<body>
+
+<h1>🌸 Happy Flower Generator 🌸</h1>
+
+<button id="generateBtn">Generate Flower & Message</button>
+
+<p id="message"></p>
+
+<!-- PHOTO + CANVAS NEXT TO EACH OTHER -->
+<div id="contentRow">
+   <img id="myPhoto" src="myphoto.png" alt="Photo">
+    <canvas id="flowerCanvas" width="400" height="500"></canvas>
+</div>
+
+<script>
+    const canvas = document.getElementById("flowerCanvas");
+    const ctx = canvas.getContext("2d");
+    const message = document.getElementById("message");
+    const photo = document.getElementById("myPhoto");
+    const btn = document.getElementById("generateBtn");
+
+    function drawStem(height, callback) {
+        let y = 480;  // LOWER starting point ↓↓↓ (makes flower lower)
+        let grown = 0;
+
+        const interval = setInterval(() => {
+            ctx.strokeStyle = "green";
+            ctx.lineWidth = 6;
+            ctx.beginPath();
+            ctx.moveTo(200, y);
+            ctx.lineTo(200, y - 2);
+            ctx.stroke();
+
+            y -= 2;
+            grown += 2;
+
+            if (grown >= height) {
+                clearInterval(interval);
+                setTimeout(callback, 200);
+            }
+        }, 5);
+    }
+
+    function bloomPetal(x, y, size, color, delay) {
+        setTimeout(() => {
+            ctx.beginPath();
+            ctx.fillStyle = color;
+            ctx.arc(x, y, size, 0, Math.PI * 2);
+            ctx.fill();
+        }, delay);
+    }
+
+    function drawFlower() {
+        const petalColor = Math.random() < 0.5 ? "red" : "pink";
+        const centerX = 200;
+        const centerY = 500 - randomStemHeight;
+
+        setTimeout(() => {
+            ctx.beginPath();
+            ctx.fillStyle = "yellow";
+            ctx.arc(centerX, centerY, 20, 0, Math.PI * 2);
+            ctx.fill();
+        }, 100);
+
+        const petalCount = Math.floor(Math.random() * 4) + 7;
+
+        for (let i = 0; i < petalCount; i++) {
+            const angle = (Math.PI * 2 / petalCount) * i;
+            const x = centerX + Math.cos(angle) * 40;
+            const y = centerY + Math.sin(angle) * 40;
+
+            bloomPetal(x, y, 25, petalColor, 200 + i * 120);
+        }
+    }
+
+    let randomStemHeight = 150;
+
+    btn.addEventListener("click", () => {
+        message.textContent = "3id mileddd sa3iddd ched noussaibaa hay wardda ❤️";
+
+        // Show photo
+        photo.style.display = "block";
+
+        // Clear previous flower
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        randomStemHeight = Math.floor(Math.random() * 80) + 150;
+
+        drawStem(randomStemHeight, drawFlower);
+    });
+</script>
+
+</body>
+</html>
